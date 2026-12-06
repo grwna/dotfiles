@@ -1,16 +1,39 @@
 #!/bin/bash
 
-if [ $# -eq 0 ]; then
-    echo "Usage: cr <file.cpp>"
+WARN_FLAGS=(-Wall -Wextra -Wshadow)
+FILE=""
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        -s|--silent)
+            WARN_FLAGS=(-w)
+            shift
+            ;;
+        -h|--help)
+            echo "Usage: cr [-s|--silent] <file.cpp>"
+            exit 0
+            ;;
+        -*)
+            echo "Unknown option: $1"
+            exit 1
+            ;;
+        *)
+            FILE="$1"
+            shift
+            ;;
+    esac
+done
+
+if [[ -z "$FILE" ]]; then
+    echo "Usage: cr [-s|--silent] <file.cpp>"
     exit 1
 fi
 
-NAME="${1%.*}"
+NAME="${FILE%.*}"
 
+g++ -std=c++20 -O2 "${WARN_FLAGS[@]}" "$FILE" -o "$NAME"
 
-g++ -std=c++20 -O2 -Wall -Wextra -Wshadow "$1" -o "$NAME"
-
-if [ $? -eq 0 ]; then
-    echo "--- Running $1 ---"
+if [[ $? -eq 0 ]]; then
+    echo "--- Running $FILE ---"
     time ./"$NAME"
 fi

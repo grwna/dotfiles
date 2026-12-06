@@ -17,7 +17,13 @@ PRESET_SKILLS=(
     "ponytail"
     "ponytail-audit"
     "systematic-debugging"
-    "using-superpowers"
+    "verification-before-completion"
+    "finishing-a-development-branch"
+    "test-driven-development"
+    "grill-me"
+    "grilling"
+    "indonesia-eyd-writing-skill"
+    "no-ai-slop"
 )
 
 show_help() {

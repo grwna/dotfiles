@@ -207,6 +207,7 @@ export ANI_CLI_PLAYER=mpv
 export PATH="$PATH:/home/grwna/.scripts/bin"
 export PATH="$PATH:/home/grwna/Installed/sonar-scanner/bin/"
 export BROWSER=wslview
+export CHROME_PATH="/home/grwna/.cache/ms-playwright/chromium-1243/chrome-linux64/chrome"
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh

@@ -25,6 +25,14 @@ _gw_completions() {
     _path_file_completion_helper "$HOME/.scripts/bin/"
 }
 
+_cr_completions() {
+    _arguments \
+        '(-s --silent)'{-s,--silent}'[Suppress compiler warnings]' \
+        '(-h --help)'{-h,--help}'[Show usage information]' \
+        '*:C++ source file:_files -g "*.cpp"'
+}
+
 compdef _tm_completions tm
 compdef _cs_completions cs
 compdef _gw_completions gw
+compdef _cr_completions cr
