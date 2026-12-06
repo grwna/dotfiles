@@ -1,3 +1,4 @@
+
 2025-10-09 16:55:19 | apt | zoxide
 2025-10-09 17:13:25 | apt | keychain
 2025-10-09 17:15:16 | apt | fzf
@@ -112,3 +113,12 @@
 2026-10-19 21:52:22 | apt | texlive-lang-other
 2026-10-20 12:55:40 | apt | chktex
 2026-10-20 12:55:40 | fnm | codex
+2026-11-15 14:25:31 | apt | chromium-browser
+2026-11-22 08:54:22 | curl| tailscale
+2026-11-22 21:34:27 | apt | texlive-xetex
+2026-11-22 22:13:06 | apt | ttf-mscorefonts-installer
+2026-11-22 22:13:06 | apt | fontconfig
+2026-12-03 21:16:28 | apt | python3.11
+2026-12-03 21:16:28 | apt | python3.11-venv
+2026-12-05 12:58:31 | fnm | copilot
+2026-12-06 20:49:04 | apt | texlive-science
