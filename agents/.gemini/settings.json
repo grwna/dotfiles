@@ -1,0 +1,33 @@
+{
+  "mcpServers": {
+    "drawio": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "drawio-mcp-server"
+      ]
+    },
+    "workspace": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@googleworkspace/cli",
+        "mcp",
+        "-s",
+        "all"
+      ]
+    }
+  },
+  "general": {
+    "sessionRetention": {
+      "enabled": true,
+      "maxAge": "30d",
+      "warningAcknowledged": true
+    }
+  },
+  "security": {
+    "auth": {
+      "selectedType": "oauth-personal"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "colorScheme": "colorblind-friendly dark",
+  "editor": "nvim",
+  "model": "Gemini 4 Neon (Medium)",
+  "notifications": true,
+  "permissions": {
+    "allow": [
+      "command(git log)",
+      "command(git show)",
+      "command(head)",
+      "command(grep)",
+      "command(git status)",
+      "command(ls)",
+      "command(which)"
+    ]
+  },
+  "seasonalThemesOptIn": "winter-2026",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true,
+    "stack_with_default": true
+  },
+  "usageIndicators": [
+    "context",
+    "quota",
+    "reset"
+  ],
+  "voice": {
+    "voiceMode": "dictation"
+  }
+}
