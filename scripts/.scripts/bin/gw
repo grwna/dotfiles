@@ -9,7 +9,9 @@ Commands:
   ag <command>            Copy skills for an agent
   cr <file.cpp>           Compile and run a C++ file
   tm <topic>              Print a template
-  switch-docker <flag>    Switch docker context (windows vs linux)  
+  sw-docker <flag>        Switch docker context (windows vs linux)
+  dbclr [-i] [file ...]   Remove debug print statements
+  mdtbl [file]            Format markdown tables
 EOF
 }
 

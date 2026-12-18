@@ -1,8 +1,11 @@
 {
-  "DietrichGebert/ponytail@main": "96608e078b2d5ea607c5c3b8b5a54d1c1fba6846",
-  "JuliusBrussee/caveman@main": "9b68f7ed12b05e7efaff18e65c5a3fc2849fd0a4",
-  "fathurwithyou/indonesia-eyd-writing-skill@main": "d69740690bd46db241963dfafb7f91936e960868",
-  "obra/superpowers@main": "2ce8aa15d05bd57213e6f746f953aafb7ded7a8b",
+  "DietrichGebert/ponytail@main": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+  "JuliusBrussee/caveman@main": "41d4d9afb04a62a4ced3285326998b44895493b1",
+  "Leonxlnx/taste-skill@v2.5.1": "45ed32d8fa7ebbcd7ebd4e570e40bb1feed14018",
+  "fathurwithyou/indonesia-eyd-writing-skill@main": "fe0af3d9ae98586669f2b8a49c955774fe8a55fa",
+  "mattpocock/skills@v1.3.2": "85cbec972d7a79c278c793d272f7fc715850fad4",
+  "obra/superpowers@main": "22f0b463e7a5e579904dd6211a520321035526f7",
   "openai/skills@main": "49f948faa9258a0c61caceaf225e179651397431",
-  "vercel-labs/skills@main": "92a9a34ac3bf88e695e468b90c7bf32f163d32c8"
+  "petergyang/no-ai-slop@main": "000650b156983f5159695b441477f4e63b25dc85",
+  "vercel-labs/skills@main": "48b26c69ffee94fe2208b77230204f5200d76a80"
 }

@@ -1,0 +1,1 @@
+- Could add a new subcommand 'ag install', instead of prompting each time. This comamnd can utilize AI.

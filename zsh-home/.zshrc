@@ -104,11 +104,8 @@ source $ZSH/oh-my-zsh.sh
 # export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='nvim'
-# fi
+export EDITOR='nvim'
+export VISUAL='nvim'
 
 # Compilation flags
 # export ARCHFLAGS="-arch $(uname -m)"
@@ -172,6 +169,7 @@ alias tks='tmux kill-session'
 alias lg='lazygit'
 alias wex='/mnt/c/Windows/explorer.exe'
 alias code='/mnt/d/RaFa/Main/Program/Microsoft\ VS\ Code/bin/code'
+alias zed='/mnt/d/RaFa/Main/Program/Zed/bin/zed'
 alias ff='fastfetch'
 alias tmuxp='tmuxp_script'
 alias nvimre='nvim --cmd "let g:disable_lsp=1"'
@@ -249,9 +247,9 @@ export LD_LIBRARY_PATH=/usr/local/cuda-13/lib64:$LD_LIBRARY_PATH
 
 # Added by Antigravity CLI installer
 export PATH="/home/grwna/.local/bin:$PATH"
-export AIRFLOW_HOME=~/Installed/airflow
+export AGY_CLI_AUTO_COMPACT_OVERRIDE=75% 
 
 # opencode
 export PATH=/home/grwna/.opencode/bin:$PATH
 
-[ -f "/home/grwna/.ghcup/env" ] && . "/home/grwna/.ghcup/env" # ghcup-env
+source "$HOME/.cargo/env"

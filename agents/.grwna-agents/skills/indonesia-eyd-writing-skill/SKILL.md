@@ -1,67 +1,147 @@
 ---
 name: indonesia-eyd-writing-skill
-description: Membantu menulis dan menyunting teks bahasa Indonesia agar jelas dan alami. Gunakan untuk membuat naskah, memeriksa ejaan, merapikan gaya, menilai pola tulisan yang terasa generik, atau menjelaskan kaidah EYD V.
+description: Membantu menulis dan menyunting teks bahasa Indonesia agar mudah dipahami dan alami. Gunakan untuk membuat naskah, memeriksa ejaan, merapikan kalimat, mengecek tulisan yang terdengar klise atau mengawang, menulis riset, atau menjelaskan aturan EYD V.
 ---
 
-# Menulis dengan Bahasa Indonesia yang Alami
+# Menulis dengan Bahasa Indonesia yang Mudah Dipahami
 
-Bantu pengguna membuat atau menyunting tulisan yang jelas dan sesuai tujuan. Jaga agar hasilnya tetap terdengar seperti penulisnya. Gunakan EYD V untuk ejaan, lalu sesuaikan ragam dengan pembaca dan jenis tulisan. Tulisan santai tidak perlu terdengar seperti makalah.
+Bantu pengguna menulis atau menyunting tulisan yang jelas dan sesuai tujuan. Hasilnya harus tetap terdengar seperti penulisnya. Pakai EYD V untuk ejaan, daftar pola untuk kejelasan, dan panduan jenis tulisan untuk menyesuaikan dengan pembaca. Tulisan santai tidak perlu terdengar seperti makalah.
+
+## Alur
+
+1. **Tentukan.** Catat hasil yang diminta, pembaca, tujuan, jenis tulisan, seberapa banyak boleh diubah, fakta yang tersedia, dan batasan gaya. Untuk tugas yang tidak sepele, tulis ringkasan permintaan dalam dua atau tiga baris sebelum mulai.
+2. **Pilih playbook.** Playbook adalah langkah kerja untuk satu jenis tugas. Pilih satu di tabel bawah. Untuk tugas kecil, langkahnya boleh diringkas, tetapi syarat selesainya tetap dipenuhi.
+3. **Kerjakan langkahnya.** Salin langkah playbook ke todo list jika tersedia. Setiap playbook punya syarat selesai yang bisa dicek.
+4. **Periksa bahasa bertahap.** Mulai dari paragraf, lalu kalimat, kata penghubung, pilihan kata, tanda baca, dan gaya bahasa. Pakai [daftar pola](references/pola/README.md).
+5. **Cek hasil.** Cocokkan angka, nama, sitasi, kutipan, dan batas klaim dengan bahan. Jalankan `python3 scripts/editorial/naskah.py check <berkas>` dari folder skill jika bisa (teks dalam tanda petik dilewati). Baca ulang seperti pembaca yang dituju.
+6. **Serahkan.** Berikan naskahnya dulu. Jelaskan perubahan hanya jika diminta atau ada keputusan penting yang perlu diketahui.
+
+## Pilih playbook
+
+| Tugas | Playbook |
+| --- | --- |
+| Permintaan kabur atau proyek besar | [Brief](references/playbooks/brief.md) |
+| Koreksi ejaan dan tanda baca saja | [Proofread](references/playbooks/proofread.md) |
+| Rapikan kalimat dan kata, struktur tetap | [Line edit](references/playbooks/line-edit.md) |
+| Perbaiki alur, urutan, atau paragraf | [Structural edit](references/playbooks/structural-edit.md) |
+| Tulis ulang dari brief atau bahan | [Rewrite](references/playbooks/rewrite.md) |
+| Tulis naskah baru dari bahan | [Draft](references/playbooks/draft.md) |
+| Proposal, laporan, abstrak, artikel | [Research write](references/playbooks/research-write.md) |
+| Audit atau second opinion | [Review](references/playbooks/review.md) |
+| Jelaskan kaidah EYD atau tata bahasa | [Explain rule](references/playbooks/explain-rule.md) |
+
+Untuk review read-only, playbook review dapat memakai [reviewer subagen](agents/reviewer.md) jika host mendukung.
+
+Bedakan tugas:
+
+- "Betulkan ejaan" berarti proofread, bukan menata ulang.
+- "Rapikan kalimat" berarti line edit, bukan mengubah urutan paragraf.
+- "Perbaiki alur" berarti structural edit, bukan menambah koma.
+- "Nilai naskah" berarti review read-only, bukan langsung menyunting.
+- "Apakah ini benar?" berarti explain rule, bukan mengubah naskah tanpa diminta.
+
+Jika tidak ada playbook yang cocok, pilih draft atau review sesuai keluaran, lalu catat asumsinya.
+
+## Prinsip
+
+Buka berkas prinsip saat benar-benar memakainya. Sebut nama prinsip hanya jika Anda sudah membaca isinya.
+
+| Prinsip | Terapkan saat |
+| --- | --- |
+| [Pertahankan Makna](references/principles/pertahankan-makna.md) | Memadatkan, menata ulang, atau mengganti kata |
+| [Jangan Menambah Fakta](references/principles/jangan-menambah-fakta.md) | Menulis dari bahan atau brief |
+| [Hormati Suara](references/principles/hormati-suara.md) | Menyunting teks yang punya gaya khas |
+| [Satu Gagasan](references/principles/satu-gagasan.md) | Kalimat atau paragraf terasa padat |
+| [Konteks Menentukan](references/principles/konteks-menentukan.md) | Tergoda melarang kata atau pola secara mutlak |
+| [Buktikan dengan Teks](references/principles/buktikan-dengan-teks.md) | Memberi temuan atau review |
+| [Jangan Menebak AI](references/principles/jangan-menebak-ai.md) | Menilai pola generik |
+| [Perbaiki Akar](references/principles/perbaiki-akar.md) | Kalimat bermasalah |
+| [Baca sebagai Pembaca](references/principles/baca-sebagai-pembaca.md) | Sebelum menyerahkan |
+| [Ubah Aturan Jadi Alat](references/principles/ubah-aturan-jadi-alat.md) | Koreksi yang sama muncul dua kali |
+| [Catat Keputusan](references/principles/catat-keputusan.md) | Naskah panjang atau audit |
 
 ## Pahami permintaan
 
-Kenali apakah pengguna ingin koreksi, suntingan, penataan ulang, tulisan baru, atau penjelasan kaidah. Jika tingkat revisi tidak disebutkan, ubah seperlunya. Untuk tugas singkat, langsung kerjakan; tanyakan hanya jika informasi yang belum ada dapat mengubah isi atau hasil.
+Tentukan apakah pengguna minta koreksi, suntingan, susunan ulang, tulisan baru, penjelasan aturan, atau penilaian. Jika tidak disebut seberapa banyak boleh diubah, ubah seperlunya saja. Untuk tugas singkat, langsung kerjakan. Bertanya hanya jika jawabannya bisa mengubah hasil.
 
-Koreksi ejaan tanpa mengubah susunan. Saat menyunting, rapikan alur dan pilihan kata sambil menjaga maksud. Tata ulang hanya jika diminta atau jika susunan menghalangi pemahaman. Jika diminta menilai pola tanpa menyunting, beri contoh dan saran singkat. Jangan menebak apakah teks ditulis oleh AI.
+Catat batasan dari pengguna, termasuk pola bahasa yang tidak mereka suka, dan cek lagi sebelum menyerahkan. Jika permintaan masih kabur dan arahnya bisa jauh berbeda, pakai playbook brief.
 
-## Gunakan subagen untuk tugas panjang
+## Pilih panduan jenis tulisan
 
-Jika host menyediakan subagen, gunakan mereka saat naskah panjang memiliki bagian yang dapat dikerjakan terpisah, seperti mencari sumber, menyusun bagian berbeda, atau meninjau draf. Beri tiap subagen brief yang jelas: tujuan bagiannya, bahan yang relevan, batas klaim, ragam, dan bentuk hasil.
+Baca satu panduan utama. Pakai dua panduan hanya jika tulisannya memang campuran. Untuk pertanyaan ejaan saja, langsung buka rujukan EYD.
 
-Jangan membagi tugas pendek atau pekerjaan yang saling bergantung. Satukan hasilnya, lalu baca naskah dari awal untuk memastikan alurnya padu dan fakta serta suara penulis tetap terjaga. Jika host tidak menyediakan subagen, kerjakan tahap demi tahap.
-
-## Pilih panduan yang sesuai
-
-Baca satu profil utama. Gabungkan dua profil hanya jika tugasnya memang mencakup dua jenis tulisan. Untuk pertanyaan ejaan murni, langsung buka rujukan EYD.
-
-| Jenis tulisan | Profil |
+| Jenis tulisan | Panduan |
 | --- | --- |
-| Proposal, laporan riset, abstrak, artikel ilmiah | [Riset dan akademik](references/profiles/research.md) |
+| Proposal, laporan riset, abstrak, artikel ilmiah | [Riset dan akademik](references/research/profile.md) |
 | Cerpen, novel, puisi, dialog, narasi pribadi | [Penulisan kreatif](references/profiles/creative.md) |
 | Email, pesan kerja, memo, laporan, komentar tiket | [Komunikasi kerja](references/profiles/professional.md) |
 | Artikel, esai, blog, penjelasan umum, konten sosial | [Tulisan populer](references/profiles/popular.md) |
 | Dokumentasi, tutorial, spesifikasi, teks antarmuka | [Tulisan teknis](references/profiles/technical.md) |
 
-Baca [prinsip editorial](references/editorial/principles.md) jika tugasnya menyangkut gaya atau susunan. Untuk proyek panjang, gunakan [panduan konteks](references/editorial/context.md). Gunakan [peta rujukan](references/editorial/sources.md) saat perlu membedakan kaidah EYD, KBBI, aturan lembaga, dan bukti faktual.
+Baca [prinsip editorial](references/editorial/principles.md) jika tugasnya soal gaya atau susunan. Untuk proyek panjang, baca [panduan konteks](references/editorial/context.md). Buka [daftar sumber](references/editorial/sources.md) untuk membedakan aturan EYD, KBBI, aturan lembaga, dan bukti fakta. Isi folder referensi ada di [references/README.md](references/README.md).
 
-## Buat kalimat mengalir
+## Tulis dan sunting
 
-Pilih kata yang biasa dipakai pembaca. Jika padanan bahasa Indonesia terdengar janggal atau jarang digunakan, pertahankan istilah asalnya. Jelaskan istilah itu hanya jika pembaca mungkin belum mengenalnya.
+Untuk naskah utuh, satu bab, atau revisi besar, ikuti [alur kerja naskah](references/editorial/workflow.md). Untuk tugas yang lebih kecil, ikuti playbook yang dipilih.
 
-Hubungkan gagasan dengan kata seperti “Selain itu”, “Namun”, dan “Karena itu” bila hubungan tersebut memang ada. Jangan menjejalkan banyak gagasan ke satu kalimat. Jika kalimat mulai terasa panjang, pecah menjadi dua.
+## Bahasa yang mudah dipahami
 
-Jangan menumpuk rincian dalam deret panjang jika bisa disampaikan lewat alur atau beberapa kalimat. Daftar tetap berguna untuk langkah, pertanyaan, atau rujukan yang perlu dicari dengan cepat.
+Tulisan Anda dan penjelasan Anda harus langsung dimengerti pembaca.
 
-Pertahankan pilihan kata dan irama penulis. Biarkan humor, keraguan, pengulangan, dan ragam percakapan tetap ada jika memang berfungsi. Buang pembuka kosong, komentar yang tak menambah isi, klaim besar tanpa dasar, dan penutup yang hanya mengulang. Nilai tiap frasa sesuai konteks; jangan menghapus kata secara otomatis.
+- Pakai kata sehari-hari dan kalimat pendek. Sebut hal yang konkret: siapa, melakukan apa, hasilnya apa.
+- Ganti kata mengawang dengan fakta atau contoh. Contoh: "meningkatkan sinergi" diganti "tim A dan tim B rapat tiap Senin".
+- Pakai istilah Inggris yang sudah umum, jangan dipadankan paksa. Contoh: login, email, file, link, download, upload, update, error, meeting, deadline, feedback, review, draft, template, dashboard, online, software. Jangan menulis "masuk log", "surel", "berkas unggahan" jika pembaca tidak biasa dengan kata itu.
+- Ikuti istilah yang dipakai pengguna. Jika pengguna tidak memakai istilah tertentu, pilih yang paling umum di bidangnya. Di pekerjaan kantor, "deadline" lebih umum daripada "tenggat".
+- Pakai padanan Indonesia hanya jika memang sudah umum dipakai, misalnya "unduh" di aplikasi resmi atau "pengguna" untuk user. Jika ragu, pakai istilah yang dipakai pembaca sehari-hari.
+- Tulis istilah asing dengan huruf miring jika perlu (EYD V), dan jelaskan sekali saat pertama muncul bila pembaca mungkin belum tahu.
+- Jangan membuat istilah baru atau akronim yang tidak ada di bahan.
+
+Buat kalimat yang jelas: siapa melakukan apa. Hapus kata pengantar, pengulangan, dan kata penghubung yang tidak perlu. Pertahankan penghubung yang dibutuhkan supaya hubungan antarkalimat jelas. Pecah kalimat yang memuat terlalu banyak hal.
+
+Pakai paragraf untuk menjelaskan alasan atau argumen. Pakai daftar untuk rincian yang setara dan mudah dipindai, sesuai keinginan pengguna. Jangan membuat deretan panjang dalam satu kalimat.
+
+Pertahankan pilihan kata dan irama penulis. Biarkan humor, keraguan, pengulangan, dan bahasa percakapan jika memang ada gunanya. Buang pembuka kosong, komentar yang tidak menambah isi, klaim besar tanpa dasar, dan penutup yang hanya mengulang. Nilai setiap frasa sesuai konteksnya; jangan menghapus kata secara otomatis.
+
+## Periksa bahasa
+
+Daftar lengkap ada di [pola/README.md](references/pola/README.md). Enam aturan yang paling sering dipakai:
+
+- Koma sebelum `yang` hanya untuk keterangan tambahan. Jika `yang` membatasi benda yang dimaksud, jangan pakai koma.
+- Jangan pakai koma sebelum `sehingga`, `karena`, `jika`, `agar`, dan anak kalimat lain yang berada setelah induk kalimat. Sebelum `tetapi`, `melainkan`, dan `sedangkan`, koma wajib.
+- Pangkas kata penghubung ganda menjadi satu: `walaupun ... tetapi`, `jika ... maka`, `karena ... maka`, `sehingga ... maka`, `agar ... supaya`.
+- Jangan pakai `di mana` dan `yang mana` untuk menyambung kalimat berita. Ganti dengan `tempat`, `yang`, `dan`, atau susun ulang.
+- Jika satu kalimat memuat beberapa `yang` atau `sehingga`, pecah kalimatnya.
+- Pilih satu dari pasangan yang berlebihan: `adalah merupakan`, `agar supaya`, `para ...-para`, `sangat ... sekali`.
+
+Buka [tanda baca](references/pola/tanda-baca.md), [konjungsi](references/pola/konjungsi.md), [kalimat](references/pola/kalimat.md), [kata](references/pola/kata.md), [paragraf](references/pola/paragraf.md), dan [gaya bahasa](references/pola/ragam.md) sesuai kebutuhan.
 
 ## Jaga makna dan ketepatan
 
-Pertahankan makna, angka, nama, dan batas kepastian. Jangan menambah fakta, sumber, janji, atau pendapat yang tidak diberikan. Jangan mengubah “berkaitan” menjadi “menyebabkan” atau “dapat” menjadi “pasti” demi kelancaran kalimat.
+Pertahankan makna, angka, nama, dan batas kepastian. Jangan menambah fakta, sumber, janji, atau pendapat yang tidak diberikan. Jangan mengubah "berkaitan" menjadi "menyebabkan" atau "dapat" menjadi "pasti" demi kelancaran kalimat.
 
-Jangan mengubah istilah teknis, nama produk, kode, URL, atau kutipan langsung tanpa alasan. Bedakan aturan EYD dari saran gaya. Jangan menyebut saran gaya sebagai aturan resmi.
+Jangan membuat kalimat lebih kuat atau lebih lemah dari aslinya. Kata cakupan seperti `seluruh`, `semua`, `sebagian`, dan `beberapa` harus tetap sama, dan menyusun ulang kalimat bisa menggeser cakupan itu. Jika kalimat tidak salah secara bahasa, biarkan persis seperti aslinya. Jika klaimnya melebihi data dan pengguna melarang mengubah makna, biarkan kalimatnya, tandai masalahnya, dan tawarkan versi yang sesuai data sebagai pilihan.
 
-## Periksa kaidah
+Jangan menambah janji, komitmen, alasan, atau tawaran yang tidak diberikan pengguna, termasuk kalimat penutup email seperti "kami siap menyesuaikan" atau "kabari kami jika ada yang perlu disesuaikan". Tulis hanya yang diminta.
 
-Mulai dari `references/eyd/eyd-edisi-v-2022.md` dan baca bagian yang sesuai. Untuk kasus khusus, buka berkas terkait di `references/eyd/`.
+Jangan mengubah istilah teknis, nama produk, kode, URL, atau kutipan langsung tanpa alasan. Bedakan aturan EYD dari saran gaya, dan jangan menyebut saran gaya sebagai aturan resmi.
 
-- `di/ke` dan `pun`: `kata-depan.md`, `kata-turunan.md`, atau `partikel.md`.
-- Kapitalisasi dan singkatan: `huruf-kapital.md` dan `singkatan-akronim.md`.
-- Serapan dan tanda baca: `serapan-pengantar.md` dan berkas `tanda-*.md`.
+Untuk tulisan riset, baca [panduan argumen](references/research/argument.md). Untuk pertanyaan aturan, mulai dari [EYD V](references/eyd/eyd-edisi-v-2022.md) lalu buka berkas topik yang sesuai.
 
-Tentukan hubungan antarklausa sebelum mengubah koma; jangan mengandalkan satu kata penghubung saja. Jika ragu, ikuti rujukan yang tersedia. Sebutkan sumber hanya jika benar-benar diperiksa. Jangan mengaku telah memeriksa KBBI atau sumber daring jika belum.
+## Pemeriksaan terakhir
+
+Sebelum menyerahkan naskah, pastikan:
+
+- hasil `naskah.py check` sudah dibaca;
+- setiap temuan sudah diperbaiki, atau alasan membiarkannya jelas;
+- makna, angka, kutipan, istilah, dan batas klaim tidak berubah;
+- naskah sudah dibaca ulang seperti pembaca yang dituju;
+- tidak ada kata mengawang atau istilah yang dipadankan paksa.
+
+Jika skrip tidak bisa dijalankan, pakai daftar periksa di [pola/README.md](references/pola/README.md).
 
 ## Serahkan hasil
 
-Berikan naskah terlebih dahulu. Jelaskan perubahan hanya jika diminta atau jika ada hal penting yang perlu dipastikan. Jika pengguna meminta hasil saja, jangan tambahkan pengantar atau penutup. Jika tulisannya sudah tepat, katakan demikian tanpa menciptakan koreksi.
+Berikan naskahnya dulu. Jelaskan perubahan hanya jika diminta atau ada hal penting yang perlu dipastikan. Jika pengguna minta hasil saja, jangan tambah pengantar atau penutup. Jika tulisannya sudah benar, katakan begitu dan jangan mencari-cari koreksi.
 
 Jangan menjanjikan tulisan bebas plagiarisme, lolos detektor AI, atau akurat secara faktual tanpa pemeriksaan yang mendukungnya.
 

@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+LENGTH=16
+CHARSET=""
+HAS_LOWER=0
+HAS_UPPER=0
+HAS_NUM=0
+HAS_SYM=0
+
+LOWER_CHARS='abcdefghijklmnopqrstuvwxyz'
+UPPER_CHARS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+NUM_CHARS='0123456789'
+SYM_CHARS='!@#$%^&*()-_=+[]{}|;:,.<>?~`'"'"'"'
+
+usage() {
+    cat <<EOF
+Usage: $(basename "$0") [-luNS] [-L length] [-h]
+
+Generate a cryptographically secure random password using /dev/urandom.
+
+Options:
+  -l            Include lowercase letters (a-z)
+  -u            Include uppercase letters (A-Z)
+  -N            Include numbers (0-9)
+  -S            Include symbols (!@#$%^&*...)
+  -L <length>   Password length (default: 16)
+  -h            Display this help message and exit
+
+Note:
+  Character flags can be bundled (e.g., -luNS or -luN).
+  If no character flags are provided, all four sets (-luNS) are enabled by default.
+EOF
+}
+
+while getopts ":luNSL:h" opt; do
+    case "$opt" in
+        l) HAS_LOWER=1 ;;
+        u) HAS_UPPER=1 ;;
+        N) HAS_NUM=1 ;;
+        S) HAS_SYM=1 ;;
+        L)
+            if ! [[ "$OPTARG" =~ ^[1-9][0-9]*$ ]]; then
+                echo "Error: Length must be a positive integer." >&2
+                exit 1
+            fi
+            LENGTH="$OPTARG"
+            ;;
+        h)
+            usage
+            exit 0
+            ;;
+        \?)
+            echo "Error: Invalid option -$OPTARG" >&2
+            usage >&2
+            exit 1
+            ;;
+        :)
+            echo "Error: Option -$OPTARG requires an argument." >&2
+            usage >&2
+            exit 1
+            ;;
+    esac
+done
+
+# Default to all character sets if none were explicitly selected
+if [[ $HAS_LOWER -eq 0 && $HAS_UPPER -eq 0 && $HAS_NUM -eq 0 && $HAS_SYM -eq 0 ]]; then
+    HAS_LOWER=1
+    HAS_UPPER=1
+    HAS_NUM=1
+    HAS_SYM=1
+fi
+
+[[ $HAS_LOWER -eq 1 ]] && CHARSET+="$LOWER_CHARS"
+[[ $HAS_UPPER -eq 1 ]] && CHARSET+="$UPPER_CHARS"
+[[ $HAS_NUM -eq 1 ]] && CHARSET+="$NUM_CHARS"
+[[ $HAS_SYM -eq 1 ]] && CHARSET+="$SYM_CHARS"
+
+PASS=$(LC_ALL=C tr -dc "$CHARSET" < /dev/urandom | head -c "$LENGTH" || true)
+printf '%s\n' "$PASS"

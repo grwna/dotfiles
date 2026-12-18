@@ -1,0 +1,29 @@
+#!/usr/bin/env sh
+set -eu
+
+inplace=0
+if [ "${1:-}" = "-i" ]; then
+    inplace=1
+    shift
+    if [ "$#" -eq 0 ]; then
+        printf 'Usage: dbclr [-i] [file ...]\n' >&2
+        exit 1
+    fi
+fi
+
+filter() {
+    awk '!/^[[:space:]]*(\/\/[[:space:]]*)?db\(.*\)/' "$@"
+}
+
+if [ "$inplace" -eq 1 ]; then
+    for file in "$@"; do
+        tmp="${file}.dbclr.$$"
+        trap 'rm -f "$tmp"' EXIT INT TERM
+        filter "$file" > "$tmp"
+        cat "$tmp" > "$file"
+        rm -f "$tmp"
+        trap - EXIT INT TERM
+    done
+else
+    filter "$@"
+fi

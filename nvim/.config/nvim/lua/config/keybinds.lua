@@ -39,5 +39,6 @@ wk.add({
 
     -- other
     {"<leader>wr", "<cmd>set wrap!<cr>", desc= "Toggle Line Wrap", mode = {"v", "n"}},
-    { "<leader>mf", ":!mdtbl<cr>", desc = "Format selected markdown table", mode = "v" , silent = true}
+    {"<leader>mf", ":!mdtbl<cr>", desc = "Format selected markdown table", mode = "v" , silent = true},
+    {"<leader>bd", ":!dbclr<cr>", desc = "Delete debug db() lines", mode = "v", silent = true }
 })
